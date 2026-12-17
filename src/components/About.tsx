@@ -46,80 +46,79 @@ export function About() {
             aria-label="Profile at a glance"
             className="surface-card mx-auto w-full max-w-md overflow-hidden shadow-card lg:max-w-none"
           >
-            {photoSrc ? (
-              <div className="relative overflow-hidden border-b border-white/[0.06] bg-ink-850">
-                <img
-                  src={photoSrc}
-                  alt={`Portrait of ${profile.name}`}
-                  width={800}
-                  height={800}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-square w-full object-cover object-top"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/25 via-[35%] to-transparent"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.06]"
-                />
-
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent-soft">
-                      {profile.name}
-                    </p>
-                    <p className="mt-1.5 text-base font-semibold leading-snug tracking-tight text-white">
-                      Senior Backend Engineer
-                      <span className="block text-sm font-normal text-zinc-300">
-                        &amp; AI Solutions Engineer
-                      </span>
-                    </p>
-                  </div>
-                  <p className="mb-0.5 hidden shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-ink-950/60 px-3 py-1.5 font-mono text-[10px] text-zinc-300 backdrop-blur sm:inline-flex">
-                    <MapPin aria-hidden="true" className="h-3 w-3 text-accent-soft" />
-                    Sidoarjo, ID
-                  </p>
-                </div>
-              </div>
-            ) : null}
+            <div
+              aria-hidden="true"
+              className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-accent/15 blur-3xl"
+            />
 
             <div className="relative p-6 sm:p-7">
-              <div
-                aria-hidden="true"
-                className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-accent/15 blur-3xl"
-              />
-              <div className="relative">
-                <div className="flex items-center justify-between gap-4">
-                  <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-300">
-                    At a glance
-                  </h3>
-                  <span className="font-mono text-[10px] text-zinc-600">profile.json</span>
-                </div>
-
-                <dl className="mt-6 divide-y divide-white/[0.06]">
-                  {about.facts.map((fact) => (
+              {photoSrc ? (
+                <div className="flex flex-col items-center text-center">
+                  <div className="relative">
                     <div
-                      key={fact.label}
-                      className="grid gap-1 py-3.5 first:pt-0 last:pb-0 sm:grid-cols-[7rem_1fr] sm:gap-4"
-                    >
-                      <dt className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-                        {fact.label}
-                      </dt>
-                      <dd className="text-sm leading-relaxed text-zinc-200">{fact.value}</dd>
+                      aria-hidden="true"
+                      className="absolute -inset-4 rounded-full bg-gradient-to-br from-accent/40 via-accent/10 to-accent-cyan/25 blur-2xl"
+                    />
+                    <div className="relative rounded-full bg-gradient-to-br from-accent via-indigo-400/70 to-accent-cyan p-[2px] shadow-[0_0_40px_-12px_rgba(139,147,255,0.75)]">
+                      <img
+                        src={photoSrc}
+                        alt={`Portrait of ${profile.name}`}
+                        width={800}
+                        height={800}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-36 w-36 rounded-full border-[3px] border-ink-900 object-cover object-top sm:h-44 sm:w-44"
+                      />
                     </div>
-                  ))}
-                </dl>
+                  </div>
 
-                <div className="mt-6 flex flex-wrap gap-2 border-t border-white/[0.06] pt-5">
-                  {profile.focus.map((item) => (
-                    <span key={item} className="chip">
-                      {item}
+                  <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-accent-soft">
+                    {profile.name}
+                  </p>
+                  <p className="mt-1.5 text-base font-semibold leading-snug tracking-tight text-white">
+                    Senior Backend Engineer
+                    <span className="block text-sm font-normal text-zinc-300">
+                      &amp; AI Solutions Engineer
                     </span>
-                  ))}
+                  </p>
+                  <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-500">
+                    <MapPin aria-hidden="true" className="h-3 w-3 text-accent-soft" />
+                    Sidoarjo, Indonesia
+                  </p>
                 </div>
+              ) : null}
+
+              <div
+                className={`flex items-center justify-between gap-4 ${
+                  photoSrc ? 'mt-6 border-t border-white/[0.06] pt-6' : ''
+                }`}
+              >
+                <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-300">
+                  At a glance
+                </h3>
+                <span className="font-mono text-[10px] text-zinc-600">profile.json</span>
+              </div>
+
+              <dl className="mt-5 divide-y divide-white/[0.06]">
+                {about.facts.map((fact) => (
+                  <div
+                    key={fact.label}
+                    className="grid gap-1 py-3.5 first:pt-0 last:pb-0 sm:grid-cols-[7rem_1fr] sm:gap-4"
+                  >
+                    <dt className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                      {fact.label}
+                    </dt>
+                    <dd className="text-sm leading-relaxed text-zinc-200">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-6 flex flex-wrap gap-2 border-t border-white/[0.06] pt-5">
+                {profile.focus.map((item) => (
+                  <span key={item} className="chip">
+                    {item}
+                  </span>
+                ))}
               </div>
             </div>
           </aside>
