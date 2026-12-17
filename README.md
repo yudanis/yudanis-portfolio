@@ -114,11 +114,15 @@ To update the résumé, replace `public/Yudanis_Taqwin_Rohman_Resume.pdf` (keep 
 
 ### 1. Create the repository and push
 
+This project is already published from **https://github.com/yudanis/yudanis-portfolio** (public) at **https://yudanis.github.io/yudanis-portfolio/**.
+
+To recreate the setup from scratch:
+
 ```bash
 git init -b main
 git add .
 git commit -m "Initial portfolio website"
-gh repo create yudanis-portfolio --private --source=. --remote=origin --push
+gh repo create yudanis-portfolio --public --source=. --remote=origin --push
 ```
 
 (Or create the repo on github.com and push manually.)
@@ -129,33 +133,35 @@ gh repo create yudanis-portfolio --private --source=. --remote=origin --push
 2. Under **Build and deployment → Source**, choose **GitHub Actions**.
 3. Push to `main` (or run the **Deploy to GitHub Pages** workflow from the **Actions** tab).
 
-The workflow in `.github/workflows/deploy.yml` installs dependencies, builds the site, and deploys `dist/` to Pages. The correct Vite `base` path is computed automatically:
+The workflow in `.github/workflows/deploy.yml` installs dependencies, builds the site, and deploys `dist/` to Pages. The correct Vite `base` path is computed automatically from the repository name:
 
-- Project site (`https://<user>.github.io/<repo>/`) → `base` is `/<repo>/`
+- Project site (`https://<user>.github.io/<repo>/`) → `base` is `/<repo>/` — used by this repo: `https://yudanis.github.io/yudanis-portfolio/`
 - User site (repo named `<user>.github.io`) → `base` is `/`
 
 No manual edit to `vite.config.ts` is needed. For local builds you can override it explicitly:
 
 ```bash
-BASE_PATH=/my-repo/ npm run build
+BASE_PATH=/yudanis-portfolio/ npm run build
 ```
 
-> **Private repository note:** GitHub Pages for **private** repositories requires a paid GitHub plan (Pro, Team, or Enterprise). On the Free plan, either make the repository public or host the same static build on a free static host (Cloudflare Pages, Netlify, Vercel) with build command `npm run build` and output directory `dist`.
+> **Private repository note:** GitHub Pages for **private** repositories requires a paid GitHub plan (Pro, Team, or Enterprise). On the Free plan, either make the repository public (as done here) or host the same static build on a free static host (Cloudflare Pages, Netlify, Vercel) with build command `npm run build` and output directory `dist`.
 
-### 3. Update the site URL metadata (recommended)
+### 3. Site URL metadata
 
-After the first deployment, replace the placeholder `https://yudanis.github.io` URLs in:
+The site URL is already configured as `https://yudanis.github.io/yudanis-portfolio/` in:
 
 - `index.html` — `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, JSON-LD `url`
 - `public/robots.txt` — `Sitemap:` line
 - `public/sitemap.xml` — `<loc>`
 - `src/data/portfolio.ts` — `siteMeta.url`, `siteMeta.ogImage`
 
+If you rename the repository or move to a custom domain, update those values accordingly.
+
 If you use a **custom domain**, add a `CNAME` file to `public/` containing your domain (e.g. `yudanis.dev`) and configure the domain under **Settings → Pages → Custom domain**. Then update the URLs above to your domain.
 
 ## Connecting `gh` CLI to GitHub
 
-`gh` is already installed at `/opt/homebrew/bin/gh` (v2.97.0), but not yet authenticated. To connect it:
+`gh` is installed at `/opt/homebrew/bin/gh` and is now authenticated as **yudanis**. If you need to connect another machine:
 
 ```bash
 gh auth login
@@ -166,7 +172,7 @@ Choose:
 1. **GitHub.com**
 2. **HTTPS**
 3. **Authenticate Git with your GitHub credentials? → Yes**
-4. **Login with a web browser** (or paste a Personal Access Token with `repo` scope)
+4. **Login with a web browser** (or paste a Personal Access Token with `repo` and `workflow` scopes)
 
 Then verify:
 
@@ -174,19 +180,29 @@ Then verify:
 gh auth status
 ```
 
-After authenticating, create and push the private repository with:
+Pushing workflow files (`.github/workflows/*.yml`) requires the `workflow` token scope. If a push is rejected with `refusing to allow an OAuth App to create or update workflow ... without workflow scope`, grant it with:
 
 ```bash
-gh repo create yudanis-portfolio --private --source=. --remote=origin --push
+gh auth refresh -h github.com -s workflow
+```
+
+Useful repo commands:
+
+```bash
+gh repo view yudanis/yudanis-portfolio --web        # open the repo in your browser
+gh run list -R yudanis/yudanis-portfolio             # check deployment runs
+gh run watch -R yudanis/yudanis-portfolio            # follow the latest run
+gh workflow run deploy.yml -R yudanis/yudanis-portfolio  # manually trigger a deploy
 ```
 
 ## Placeholders to Replace
 
-- **Site URL** — `https://yudanis.github.io` in `index.html`, `public/robots.txt`, `public/sitemap.xml`, and `src/data/portfolio.ts` (`siteMeta`). Replace with your final Pages URL (e.g. `https://yudanis.github.io/<repo>` or your custom domain).
+- **Site URL** — already set to `https://yudanis.github.io/yudanis-portfolio/` across `index.html`, `public/robots.txt`, `public/sitemap.xml`, and `src/data/portfolio.ts` (`siteMeta`). Update these only if you rename the repo or add a custom domain.
 - **Project links** — `githubUrl` and `demoUrl` for each project in `src/data/portfolio.ts` are intentionally empty. Add public URLs only for projects that are actually public. The current labels ("Private project", "Internal product", "Prototype", "Demo on request") avoid implying private work is open source.
 - **Contact details** — taken from the résumé PDF: `yudanis.id@gmail.com`, `https://www.linkedin.com/in/yudanis-rohman`, `https://github.com/yudanis`. Update in `src/data/portfolio.ts` if anything changes.
 - **Résumé file** — `public/Yudanis_Taqwin_Rohman_Resume.pdf` is a copy of the provided PDF. Replace it when the résumé is updated.
 - **Experience dates** — Jitera is listed as "May 2024 – December 2026" per the résumé/prompt; adjust if needed.
+- **Repository visibility** — the repo is currently **public** because GitHub Pages on private repos requires a paid plan. If you later upgrade to GitHub Pro, you can make the repo private again (`gh repo edit yudanis/yudanis-portfolio --visibility private`) and Pages will keep working.
 - **Project descriptions/tags** — project copy was derived from the résumé and the brief. Review it for accuracy before publishing, especially the tech tags on Routineo and Merchant App.
 - **Contact CTA wording** — "My inbox is always open" / "I am also happy to connect on LinkedIn" — edit in `src/data/portfolio.ts` if you prefer different wording.
 
