@@ -24,11 +24,19 @@
 
       Links (<a href="...">) stay clickable in the generated PDF.
       If Chrome is installed in a non-standard location, set CHROME_PATH.
+
+      ATS + human notes:
+        - Single column, real selectable text, no tables, images, or text boxes.
+        - Headings and job titles are written in normal title case (no CSS
+          text-transform) so the PDF text layer reads naturally to ATS parsers.
+        - Standard section names: Professional Summary, Technical Skills,
+          Professional Experience, Selected Projects, Education.
+        - Keep the page count at one A4 page when editing.
     -->
     <style>
       @page {
         size: A4;
-        margin: 8.5mm 12mm;
+        margin: 8mm 11mm;
       }
 
       * {
@@ -43,50 +51,51 @@
 
       body {
         font-family: 'Helvetica Neue', Helvetica, Arial, 'Segoe UI', sans-serif;
-        font-size: 8.8pt;
-        line-height: 1.23;
+        font-size: 9.4pt;
+        line-height: 1.27;
         color: #1f2937;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
 
       a {
-        color: inherit;
-        text-decoration: none;
+        color: #16324f;
+        text-decoration: underline;
+        text-decoration-color: #9ca3af;
+        text-decoration-thickness: 0.6px;
+        text-underline-offset: 1.5px;
       }
 
       .page {
         width: 100%;
-        max-width: 186mm;
+        max-width: 188mm;
         margin: 0 auto;
       }
 
       header {
         text-align: center;
-        margin-bottom: 4px;
+        margin-bottom: 2px;
       }
 
       h1 {
         margin: 0;
-        font-size: 18pt;
-        line-height: 1.1;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
+        font-size: 20pt;
+        line-height: 1.12;
+        letter-spacing: 0.2px;
         color: #16324f;
       }
 
       .headline {
-        margin: 4px 0 0;
-        font-size: 9.4pt;
+        margin: 3px 0 0;
+        font-size: 10.2pt;
         font-weight: 700;
-        letter-spacing: 0.35px;
-        text-transform: uppercase;
-        color: #111827;
+        letter-spacing: 0.2px;
+        color: #1f2937;
       }
 
       .contact {
         margin: 3px 0 0;
-        font-size: 8.5pt;
+        font-size: 8.9pt;
         line-height: 1.45;
         color: #374151;
       }
@@ -97,13 +106,12 @@
       }
 
       h2 {
-        margin: 5.5px 0 2px;
+        margin: 8px 0 3px;
         padding-bottom: 1px;
-        border-bottom: 1px solid #c7d0db;
-        font-size: 9.8pt;
+        border-bottom: 1px solid #b9c5d3;
+        font-size: 10.6pt;
         line-height: 1.2;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
+        letter-spacing: 0.2px;
         color: #16324f;
         break-after: avoid;
       }
@@ -113,49 +121,54 @@
       }
 
       .summary {
-        text-align: justify;
+        text-align: left;
       }
 
       .skills p {
-        margin: 1.2px 0;
+        margin: 1.6px 0;
       }
 
       .skills strong,
-      .project strong,
-      .job strong {
+      .project strong {
         color: #111827;
       }
 
       .job {
-        margin-top: 4px;
+        margin-top: 7px;
         break-inside: avoid;
       }
 
       .job:first-of-type {
-        margin-top: 0;
+        margin-top: 1px;
       }
 
       .job-company {
-        font-size: 9.6pt;
+        margin: 0;
+        font-size: 10.2pt;
         font-weight: 700;
-        letter-spacing: 0.2px;
-        text-transform: uppercase;
+        line-height: 1.25;
         color: #111827;
       }
 
+      .job-company .location {
+        font-weight: 400;
+        color: #4b5563;
+      }
+
       .job-role {
-        font-size: 9pt;
+        margin-top: 1px;
+        font-size: 9.4pt;
         font-style: italic;
         color: #374151;
       }
 
       ul {
-        margin: 2px 0 0;
-        padding-left: 12px;
+        margin: 2.5px 0 0;
+        padding-left: 13px;
       }
 
       li {
-        margin: 0.8px 0;
+        margin: 1.5px 0;
         padding-left: 1px;
       }
 
@@ -163,24 +176,16 @@
         color: #16324f;
       }
 
-      .subhead {
-        margin: 5px 0 2px;
-        font-size: 9.2pt;
-        font-weight: 700;
-        color: #111827;
-      }
-
       .project {
-        margin: 1.5px 0;
+        margin: 3px 0;
       }
 
       .education p {
-        margin: 2px 0;
-        font-size: 8.6pt;
+        margin: 3.5px 0;
       }
 
-      .education .sep {
-        padding: 0 3px;
+      .education strong {
+        color: #111827;
       }
     </style>
   </head>
@@ -207,14 +212,11 @@
         <h2>Professional Summary</h2>
         <p class="summary">
           Software engineer with 14+ years of experience building business applications, enterprise
-          systems, and mission-critical software, with recent hands-on experience implementing
-          AI-powered applications. Built an OCR-enabled document processing workflow that extracts
-          information from paper questionnaires and identity cards, and implemented a
-          Retrieval-Augmented Generation (RAG) chatbot grounded in custom document datasets.
-          Combines practical AI application delivery with strong backend engineering experience in
-          Node.js, TypeScript, NestJS, PostgreSQL, API development, and system integration. Also
-          experienced in technical leadership, code reviews, sprint planning, and cross-functional
-          collaboration.
+          systems, and mission-critical software, with recent hands-on delivery of AI-powered
+          applications. Built an OCR document workflow for paper questionnaires and identity cards
+          and implemented a RAG chatbot grounded in custom document datasets. Strong backend
+          background in Node.js, TypeScript, NestJS, and PostgreSQL, with leadership in code reviews
+          and sprint planning.
         </p>
       </section>
 
@@ -222,11 +224,10 @@
         <h2>Technical Skills</h2>
         <div class="skills">
           <p>
-            <strong>AI Implementation:</strong> Retrieval-Augmented Generation (RAG) chatbot
-            implementation, OCR-based document and identity-card data extraction, AI-powered form
-            autofill, custom document dataset integration
+            <strong>AI Implementation &amp; Tools:</strong> RAG chatbots, OCR document and
+            identity-card extraction, AI-powered form autofill, custom document dataset integration,
+            Claude, OpenAI Codex, Windsurf
           </p>
-          <p><strong>AI-Assisted Development Tools:</strong> Claude, OpenAI Codex, Windsurf</p>
           <p><strong>Backend &amp; Frameworks:</strong> Node.js, NestJS, Next.js, Nexus, Ionic</p>
           <p><strong>Languages:</strong> TypeScript, JavaScript, Java, C#, C++, PHP</p>
           <p>
@@ -257,40 +258,39 @@
         <h2>Professional Experience</h2>
 
         <article class="job">
-          <p class="job-company">Jitera <span aria-hidden="true">|</span> Japan</p>
+          <h3 class="job-company">Jitera <span class="location">| Japan</span></h3>
           <p class="job-role">Full Stack Engineer | May 2024 – December 2026</p>
           <ul>
             <li>
-              Contribute to the development of multiple software products, working across
-              application features and collaborating with cross-functional teams.
+              Contribute to multiple software products, working across application features and
+              collaborating with cross-functional teams.
             </li>
             <li>
-              Implemented an AI-enabled document processing workflow for CardCapture, integrating
-              OCR to extract information from paper questionnaires and identity cards and populate
-              application fields.
+              Built an AI-enabled OCR workflow for CardCapture, extracting paper questionnaire and
+              ID-card data into forms.
             </li>
             <li>
-              Implemented a generative AI chatbot using Retrieval-Augmented Generation (RAG),
-              connecting custom document datasets to provide context-grounded responses.
+              Implemented a Retrieval-Augmented Generation (RAG) chatbot grounded in custom document
+              datasets.
             </li>
             <li>
-              Developed Unixon, a commercial video review and approval application used before
-              content is broadcast by Japanese television stations.
+              Developed Unixon, a commercial video review and approval app used before broadcast on
+              Japanese television.
             </li>
           </ul>
         </article>
 
         <article class="job">
-          <p class="job-company">Treedots <span aria-hidden="true">|</span> Singapore</p>
+          <h3 class="job-company">Treedots <span class="location">| Singapore</span></h3>
           <p class="job-role">Senior Backend Engineer &amp; Squad Lead | April 2022 – March 2024</p>
           <ul>
             <li>
-              Maintained and delivered features for a B2B Merchant App supporting more than 10,000
-              orders per month across Singapore, Malaysia, and Indonesia.
+              Maintained a B2B Merchant App supporting more than 10,000 orders per month across
+              Singapore, Malaysia, and Indonesia.
             </li>
             <li>
-              Owned the Merchant App product module, overseeing business logic, feature development,
-              maintenance, and ongoing improvements across Android and iOS.
+              Owned the Merchant App module: business logic, feature development, and maintenance
+              for Android and iOS.
             </li>
             <li>
               Led and mentored developers, conducted code reviews, and supported engineering quality
@@ -301,22 +301,21 @@
               tracking, and project execution.
             </li>
             <li>
-              Facilitated daily stand-ups and coordinated with cross-functional stakeholders to
-              resolve issues and deliver product enhancements.
+              Facilitated daily stand-ups and coordinated stakeholders to resolve issues and deliver
+              product enhancements.
             </li>
-            <li>Identified opportunities to improve development processes and team efficiency.</li>
           </ul>
         </article>
 
         <article class="job">
-          <p class="job-company">
-            Infoglobal Teknologi Semesta <span aria-hidden="true">|</span> Indonesia
-          </p>
+          <h3 class="job-company">
+            Infoglobal Teknologi Semesta <span class="location">| Indonesia</span>
+          </h3>
           <p class="job-role">Senior Software Engineer | August 2012 – April 2022</p>
           <ul>
             <li>
-              Developed and maintained defense and aviation software in collaboration with software,
-              electrical, and mechanical engineering teams.
+              Developed defense and aviation software with software, electrical, and mechanical
+              engineering teams.
             </li>
             <li>
               Implemented and supported the Surveillance Radar Track Monitor (TDAS), deployed across
@@ -335,33 +334,37 @@
               matters, and build long-term trust.
             </li>
           </ul>
-
-          <p class="subhead">Selected Projects</p>
-          <p class="project">
-            <strong>TDAS – Surveillance Radar Track Monitor:</strong> Integrated radar monitoring
-            system for military and civil radar, with air traffic control flight-plan integration
-            and real-time aircraft monitoring.
-          </p>
-          <p class="project">
-            <strong>TMS – Tactical Mission System:</strong> Mission system for maritime patrol
-            aircraft integrating navigation and aircraft data, radar, AIS, and FLIR camera systems.
-          </p>
-          <p class="project">
-            <strong>CAMD – Integrated Radar Monitoring System:</strong> Radar monitoring and
-            early-warning system used by Indonesia's National Search and Rescue Agency (BASARNAS),
-            including radar-track playback to support search and rescue operations.
-          </p>
         </article>
+      </section>
+
+      <section>
+        <h2>Selected Projects</h2>
+        <p class="project">
+          <strong>TDAS – Surveillance Radar Track Monitor:</strong> Integrated radar monitoring
+          system for military and civil radar, with air traffic control flight-plan integration and
+          real-time aircraft monitoring.
+        </p>
+        <p class="project">
+          <strong>TMS – Tactical Mission System:</strong> Mission system for maritime patrol
+          aircraft integrating navigation and aircraft data, radar, AIS, and FLIR camera systems.
+        </p>
+        <p class="project">
+          <strong>CAMD – Integrated Radar Monitoring System:</strong> Radar monitoring and
+          early-warning system used by Indonesia's National Search and Rescue Agency (BASARNAS),
+          including radar-track playback to support search and rescue operations.
+        </p>
       </section>
 
       <section class="education">
         <h2>Education</h2>
         <p>
-          Bachelor of Applied Science (D4), Information Technology — Electronic Engineering
-          Polytechnic Institute of Surabaya<span class="sep">·</span>2012<span class="sep">·</span>GPA 3.53
+          <strong>Bachelor of Applied Science (D4), Information Technology</strong> | 2012 | GPA
+          3.53<br />
+          Electronic Engineering Polytechnic Institute of Surabaya
         </p>
         <p>
-          Diploma, Informatics Management — Brawijaya University<span class="sep">·</span>2010<span class="sep">·</span>GPA 3.62<span class="sep">·</span>Cum Laude
+          <strong>Diploma, Informatics Management</strong> | 2010 | GPA 3.62 | Cum Laude<br />
+          Brawijaya University
         </p>
       </section>
     </div>
