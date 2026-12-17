@@ -13,6 +13,8 @@ export const profile = {
     'I build reliable backend systems, enterprise applications, and practical AI solutions — from RAG chatbots and OCR workflows to mission-critical software.',
   focus: ['RAG Systems', 'AI Automation', 'Backend Architecture'],
   email: 'yudanis.id@gmail.com',
+  /** Portrait image placed in /public. Set to an empty string to hide the photo. */
+  photoFile: 'yudanis.jpeg',
   /** File placed in /public. Set to an empty string to hide the résumé link. */
   resumeFile: 'Yudanis_Taqwin_Rohman_Resume.pdf',
   github: 'https://github.com/yudanis',

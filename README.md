@@ -39,6 +39,7 @@ No backend, database, or runtime dependencies are required.
 │   ├── og-image.png                # 1200×630 social share image
 │   ├── robots.txt
 │   ├── sitemap.xml
+│   ├── yudanis.jpeg                 # Portrait photo shown in the About card
 │   └── Yudanis_Taqwin_Rohman_Resume.pdf
 ├── src/
 │   ├── components/
@@ -96,7 +97,7 @@ npm run preview
 
 Open [`src/data/portfolio.ts`](src/data/portfolio.ts). It contains:
 
-- `profile` — name, title, intro, email, GitHub, LinkedIn, résumé file name
+- `profile` — name, title, intro, email, GitHub, LinkedIn, photo file name, résumé file name
 - `navItems` — section navigation
 - `about` — paragraphs, quick facts, engineering philosophy
 - `skills` — skill categories and items
@@ -109,6 +110,8 @@ Open [`src/data/portfolio.ts`](src/data/portfolio.ts). It contains:
 To add a project link, set `githubUrl` and/or `demoUrl` on that project in `src/data/portfolio.ts`. When a URL is empty, the card shows the `sourceNote` / `demoNote` label instead (e.g. "Private project", "Demo on request") — so nothing implies a private project is open source.
 
 To update the résumé, replace `public/Yudanis_Taqwin_Rohman_Resume.pdf` (keep the same file name, or change `profile.resumeFile`).
+
+To update the portrait photo, replace `public/yudanis.jpeg` with a square image (800×800 or larger works well). To hide the photo, set `profile.photoFile` to an empty string — the About card then renders without it.
 
 ## Publish with GitHub Pages
 
@@ -201,6 +204,7 @@ gh workflow run deploy.yml -R yudanis/yudanis.github.io  # manually trigger a de
 - **Project links** — `githubUrl` and `demoUrl` for each project in `src/data/portfolio.ts` are intentionally empty. Add public URLs only for projects that are actually public. The current labels ("Private project", "Internal product", "Prototype", "Demo on request") avoid implying private work is open source.
 - **Contact details** — taken from the résumé PDF: `yudanis.id@gmail.com`, `https://www.linkedin.com/in/yudanis-rohman`, `https://github.com/yudanis`. Update in `src/data/portfolio.ts` if anything changes.
 - **Résumé file** — `public/Yudanis_Taqwin_Rohman_Resume.pdf` is a copy of the provided PDF. Replace it when the résumé is updated.
+- **Photo** — `public/yudanis.jpeg` (a copy of the provided `yudanis.jpeg`) is shown in the About profile card. Replace it with a newer square portrait when available.
 - **Experience dates** — Jitera is listed as "May 2024 – December 2026" per the résumé/prompt; adjust if needed.
 - **Repository visibility** — the repo is currently **public** because GitHub Pages on private repos requires a paid plan. If you later upgrade to GitHub Pro, you can make the repo private again (`gh repo edit yudanis/yudanis.github.io --visibility private`) and Pages will keep working.
 - **Project descriptions/tags** — project copy was derived from the résumé and the brief. Review it for accuracy before publishing, especially the tech tags on Routineo and Merchant App.

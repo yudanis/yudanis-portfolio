@@ -1,9 +1,11 @@
-import { Check } from 'lucide-react';
+import { Check, MapPin } from 'lucide-react';
 import { about, profile } from '../data/portfolio';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
 
 export function About() {
+  const photoSrc = profile.photoFile ? `${import.meta.env.BASE_URL}${profile.photoFile}` : '';
+
   return (
     <Section
       id="about"
@@ -42,37 +44,82 @@ export function About() {
         <Reveal delay={120} className="lg:col-span-5">
           <aside
             aria-label="Profile at a glance"
-            className="surface-card overflow-hidden p-6 shadow-card sm:p-7"
+            className="surface-card mx-auto w-full max-w-md overflow-hidden shadow-card lg:max-w-none"
           >
-            <div
-              aria-hidden="true"
-              className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-accent/15 blur-3xl"
-            />
-            <div className="relative">
-              <div className="flex items-center justify-between gap-4">
-                <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-300">
-                  At a glance
-                </h3>
-                <span className="font-mono text-[10px] text-zinc-600">profile.json</span>
-              </div>
+            {photoSrc ? (
+              <div className="relative overflow-hidden border-b border-white/[0.06] bg-ink-850">
+                <img
+                  src={photoSrc}
+                  alt={`Portrait of ${profile.name}`}
+                  width={800}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-square w-full object-cover object-top"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/25 via-[35%] to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.06]"
+                />
 
-              <dl className="mt-6 divide-y divide-white/[0.06]">
-                {about.facts.map((fact) => (
-                  <div key={fact.label} className="grid gap-1 py-4 first:pt-0 last:pb-0 sm:grid-cols-[7rem_1fr] sm:gap-4">
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-                      {fact.label}
-                    </dt>
-                    <dd className="text-sm leading-relaxed text-zinc-200">{fact.value}</dd>
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent-soft">
+                      {profile.name}
+                    </p>
+                    <p className="mt-1.5 text-base font-semibold leading-snug tracking-tight text-white">
+                      Senior Backend Engineer
+                      <span className="block text-sm font-normal text-zinc-300">
+                        &amp; AI Solutions Engineer
+                      </span>
+                    </p>
                   </div>
-                ))}
-              </dl>
+                  <p className="mb-0.5 hidden shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-ink-950/60 px-3 py-1.5 font-mono text-[10px] text-zinc-300 backdrop-blur sm:inline-flex">
+                    <MapPin aria-hidden="true" className="h-3 w-3 text-accent-soft" />
+                    Sidoarjo, ID
+                  </p>
+                </div>
+              </div>
+            ) : null}
 
-              <div className="mt-6 flex flex-wrap gap-2 border-t border-white/[0.06] pt-5">
-                {profile.focus.map((item) => (
-                  <span key={item} className="chip">
-                    {item}
-                  </span>
-                ))}
+            <div className="relative p-6 sm:p-7">
+              <div
+                aria-hidden="true"
+                className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-accent/15 blur-3xl"
+              />
+              <div className="relative">
+                <div className="flex items-center justify-between gap-4">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-300">
+                    At a glance
+                  </h3>
+                  <span className="font-mono text-[10px] text-zinc-600">profile.json</span>
+                </div>
+
+                <dl className="mt-6 divide-y divide-white/[0.06]">
+                  {about.facts.map((fact) => (
+                    <div
+                      key={fact.label}
+                      className="grid gap-1 py-3.5 first:pt-0 last:pb-0 sm:grid-cols-[7rem_1fr] sm:gap-4"
+                    >
+                      <dt className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                        {fact.label}
+                      </dt>
+                      <dd className="text-sm leading-relaxed text-zinc-200">{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <div className="mt-6 flex flex-wrap gap-2 border-t border-white/[0.06] pt-5">
+                  {profile.focus.map((item) => (
+                    <span key={item} className="chip">
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </aside>
