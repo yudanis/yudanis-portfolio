@@ -24,8 +24,8 @@ function CodeWindow() {
           <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-600">ts</span>
         </div>
 
-        <div aria-hidden="true" className="overflow-x-auto px-3 py-5 sm:px-5">
-          <pre className="font-mono text-[12px] leading-6 sm:text-[13px]">
+        <div aria-hidden="true" className="overflow-x-auto px-3 py-5 sm:px-5 lg:px-4 xl:px-5">
+          <pre className="font-mono text-[11px] leading-5 sm:text-[13px] sm:leading-6 lg:text-[11px] lg:leading-5 xl:text-[12.5px] xl:leading-6">
             <code>
               <span className="flex">
                 <span className="w-7 shrink-0 select-none text-right text-zinc-700">1</span>
@@ -185,7 +185,7 @@ export function Hero() {
       </div>
 
       <div className="container-page relative">
-        <div className="grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 xl:gap-16">
+        <div className="grid items-center gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-8 xl:gap-12">
           <div className="min-w-0 animate-fade-up">
             <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1.5 text-xs text-zinc-400 backdrop-blur">
               <span aria-hidden="true" className="relative flex h-1.5 w-1.5">
@@ -202,7 +202,7 @@ export function Hero() {
 
             <h1
               id="hero-heading"
-              className="mt-6 text-[2.35rem] font-semibold leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.4rem] xl:text-6xl"
+              className="mt-6 text-[2.35rem] font-semibold leading-[1.06] tracking-tight sm:text-5xl xl:text-[3.4rem]"
             >
               Yudanis Taqwin <span className="text-gradient">Rohman</span>
             </h1>
