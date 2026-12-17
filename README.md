@@ -1,0 +1,195 @@
+# Yudanis Taqwin Rohman — Personal Portfolio
+
+A fast, minimal, dark-themed portfolio website for **Yudanis Taqwin Rohman** — Senior Backend Engineer & AI Solutions Engineer. Built as a fully static site with React, TypeScript, Vite, Tailwind CSS, and Lucide icons, and deployed to GitHub Pages.
+
+## Highlights
+
+- Premium, minimal dark design inspired by Linear, Vercel, and Stripe
+- Fully responsive layout (mobile, tablet, desktop) with an accessible mobile navigation menu
+- Sections: Hero, About, Technical Skills, Experience + Education, Featured Projects, Contact
+- Subtle animations (scroll reveals, floating badges, code cursor) that respect `prefers-reduced-motion`
+- Semantic HTML, skip link, keyboard-friendly navigation, ARIA labels, and visible focus states
+- SEO: meta description, Open Graph, Twitter cards, JSON-LD `Person` schema, sitemap, robots.txt, and a generated 1200×630 OG image
+- Self-hosted variable fonts (Inter + JetBrains Mono) — no third-party font requests
+- All editable content lives in a single file: [`src/data/portfolio.ts`](src/data/portfolio.ts)
+- Automatic GitHub Pages deployment via GitHub Actions
+
+## Tech Stack
+
+| Purpose      | Technology                                   |
+| ------------ | -------------------------------------------- |
+| UI           | React 18 + TypeScript                        |
+| Build tool   | Vite 4                                       |
+| Styling      | Tailwind CSS 3                               |
+| Icons        | Lucide React (+ inline GitHub/LinkedIn marks) |
+| Fonts        | `@fontsource-variable/inter`, `@fontsource-variable/jetbrains-mono` |
+| Deployment   | GitHub Actions → GitHub Pages                |
+
+No backend, database, or runtime dependencies are required.
+
+## Project Structure
+
+```text
+.
+├── .github/
+│   └── workflows/
+│       └── deploy.yml              # Build + deploy to GitHub Pages
+├── public/
+│   ├── favicon.svg                 # Site icon
+│   ├── og-image.png                # 1200×630 social share image
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   └── Yudanis_Taqwin_Rohman_Resume.pdf
+├── src/
+│   ├── components/
+│   │   ├── About.tsx               # About + "At a glance" card
+│   │   ├── BrandIcons.tsx          # GitHub / LinkedIn SVG icons
+│   │   ├── Contact.tsx             # Contact panel + contact cards
+│   │   ├── Experience.tsx          # Timeline + education
+│   │   ├── Footer.tsx
+│   │   ├── Hero.tsx                # Intro, CTAs, code-window visual
+│   │   ├── Navbar.tsx              # Fixed header, scroll spy, mobile menu
+│   │   ├── Projects.tsx            # Featured project cards
+│   │   ├── Reveal.tsx              # IntersectionObserver reveal wrapper
+│   │   ├── Section.tsx             # Shared section shell + heading
+│   │   └── Skills.tsx              # Skill category cards
+│   ├── data/
+│   │   └── portfolio.ts            # ← All editable content lives here
+│   ├── App.tsx
+│   ├── index.css                   # Tailwind layers + base styles/utilities
+│   ├── main.tsx
+│   └── vite-env.d.ts
+├── index.html                      # SEO / Open Graph / JSON-LD metadata
+├── package.json
+├── tailwind.config.js
+├── postcss.config.js
+├── tsconfig.json
+├── tsconfig.node.json
+├── vite.config.ts
+└── README.md
+```
+
+## Run Locally
+
+Requires **Node.js 18+** (Node 20 or 22 recommended) and npm.
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Start the dev server (http://localhost:5173)
+npm run dev
+
+# 3. Type-check
+npm run typecheck
+
+# 4. Production build (outputs to dist/)
+npm run build
+
+# 5. Preview the production build (http://localhost:4173)
+npm run preview
+```
+
+> Note: the repo was developed and tested with Node 22. If your machine defaults to an older Node version (e.g. 16), run `nvm use 22` before installing/building.
+
+## Editing Content
+
+Open [`src/data/portfolio.ts`](src/data/portfolio.ts). It contains:
+
+- `profile` — name, title, intro, email, GitHub, LinkedIn, résumé file name
+- `navItems` — section navigation
+- `about` — paragraphs, quick facts, engineering philosophy
+- `skills` — skill categories and items
+- `experiences` — roles, periods, highlights, tags
+- `education` — degrees
+- `projects` — name, tagline, description, tags, links, and notes
+- `contact` — contact section copy
+- `siteMeta` — site title/description/URL (also update `index.html` metadata)
+
+To add a project link, set `githubUrl` and/or `demoUrl` on that project in `src/data/portfolio.ts`. When a URL is empty, the card shows the `sourceNote` / `demoNote` label instead (e.g. "Private project", "Demo on request") — so nothing implies a private project is open source.
+
+To update the résumé, replace `public/Yudanis_Taqwin_Rohman_Resume.pdf` (keep the same file name, or change `profile.resumeFile`).
+
+## Publish with GitHub Pages
+
+### 1. Create the repository and push
+
+```bash
+git init -b main
+git add .
+git commit -m "Initial portfolio website"
+gh repo create yudanis-portfolio --private --source=. --remote=origin --push
+```
+
+(Or create the repo on github.com and push manually.)
+
+### 2. Enable GitHub Pages
+
+1. Open the repository on GitHub → **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Push to `main` (or run the **Deploy to GitHub Pages** workflow from the **Actions** tab).
+
+The workflow in `.github/workflows/deploy.yml` installs dependencies, builds the site, and deploys `dist/` to Pages. The correct Vite `base` path is computed automatically:
+
+- Project site (`https://<user>.github.io/<repo>/`) → `base` is `/<repo>/`
+- User site (repo named `<user>.github.io`) → `base` is `/`
+
+No manual edit to `vite.config.ts` is needed. For local builds you can override it explicitly:
+
+```bash
+BASE_PATH=/my-repo/ npm run build
+```
+
+> **Private repository note:** GitHub Pages for **private** repositories requires a paid GitHub plan (Pro, Team, or Enterprise). On the Free plan, either make the repository public or host the same static build on a free static host (Cloudflare Pages, Netlify, Vercel) with build command `npm run build` and output directory `dist`.
+
+### 3. Update the site URL metadata (recommended)
+
+After the first deployment, replace the placeholder `https://yudanis.github.io` URLs in:
+
+- `index.html` — `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, JSON-LD `url`
+- `public/robots.txt` — `Sitemap:` line
+- `public/sitemap.xml` — `<loc>`
+- `src/data/portfolio.ts` — `siteMeta.url`, `siteMeta.ogImage`
+
+If you use a **custom domain**, add a `CNAME` file to `public/` containing your domain (e.g. `yudanis.dev`) and configure the domain under **Settings → Pages → Custom domain**. Then update the URLs above to your domain.
+
+## Connecting `gh` CLI to GitHub
+
+`gh` is already installed at `/opt/homebrew/bin/gh` (v2.97.0), but not yet authenticated. To connect it:
+
+```bash
+gh auth login
+```
+
+Choose:
+
+1. **GitHub.com**
+2. **HTTPS**
+3. **Authenticate Git with your GitHub credentials? → Yes**
+4. **Login with a web browser** (or paste a Personal Access Token with `repo` scope)
+
+Then verify:
+
+```bash
+gh auth status
+```
+
+After authenticating, create and push the private repository with:
+
+```bash
+gh repo create yudanis-portfolio --private --source=. --remote=origin --push
+```
+
+## Placeholders to Replace
+
+- **Site URL** — `https://yudanis.github.io` in `index.html`, `public/robots.txt`, `public/sitemap.xml`, and `src/data/portfolio.ts` (`siteMeta`). Replace with your final Pages URL (e.g. `https://yudanis.github.io/<repo>` or your custom domain).
+- **Project links** — `githubUrl` and `demoUrl` for each project in `src/data/portfolio.ts` are intentionally empty. Add public URLs only for projects that are actually public. The current labels ("Private project", "Internal product", "Prototype", "Demo on request") avoid implying private work is open source.
+- **Contact details** — taken from the résumé PDF: `yudanis.id@gmail.com`, `https://www.linkedin.com/in/yudanis-rohman`, `https://github.com/yudanis`. Update in `src/data/portfolio.ts` if anything changes.
+- **Résumé file** — `public/Yudanis_Taqwin_Rohman_Resume.pdf` is a copy of the provided PDF. Replace it when the résumé is updated.
+- **Experience dates** — Jitera is listed as "May 2024 – December 2026" per the résumé/prompt; adjust if needed.
+- **Project descriptions/tags** — project copy was derived from the résumé and the brief. Review it for accuracy before publishing, especially the tech tags on Routineo and Merchant App.
+- **Contact CTA wording** — "My inbox is always open" / "I am also happy to connect on LinkedIn" — edit in `src/data/portfolio.ts` if you prefer different wording.
+
+## License
+
+Personal portfolio content © Yudanis Taqwin Rohman. Code may be reused as a template for your own portfolio.
