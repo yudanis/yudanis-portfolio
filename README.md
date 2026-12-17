@@ -114,15 +114,15 @@ To update the résumé, replace `public/Yudanis_Taqwin_Rohman_Resume.pdf` (keep 
 
 ### 1. Create the repository and push
 
-This project is already published from **https://github.com/yudanis/yudanis-portfolio** (public) at **https://yudanis.github.io/yudanis-portfolio/**.
+This project is published as a **GitHub user site** from **https://github.com/yudanis/yudanis.github.io** (public) at **https://yudanis.github.io/** — no `/repo/` suffix in the URL.
 
-To recreate the setup from scratch:
+To recreate the setup from scratch (the repo name must match `<username>.github.io`):
 
 ```bash
 git init -b main
 git add .
 git commit -m "Initial portfolio website"
-gh repo create yudanis-portfolio --public --source=. --remote=origin --push
+gh repo create yudanis.github.io --public --source=. --remote=origin --push
 ```
 
 (Or create the repo on github.com and push manually.)
@@ -135,20 +135,20 @@ gh repo create yudanis-portfolio --public --source=. --remote=origin --push
 
 The workflow in `.github/workflows/deploy.yml` installs dependencies, builds the site, and deploys `dist/` to Pages. The correct Vite `base` path is computed automatically from the repository name:
 
-- Project site (`https://<user>.github.io/<repo>/`) → `base` is `/<repo>/` — used by this repo: `https://yudanis.github.io/yudanis-portfolio/`
-- User site (repo named `<user>.github.io`) → `base` is `/`
+- User site (repo named `<user>.github.io`) → `base` is `/` — used by this repo: `https://yudanis.github.io/`
+- Project site (`https://<user>.github.io/<repo>/`) → `base` is `/<repo>/`
 
-No manual edit to `vite.config.ts` is needed. For local builds you can override it explicitly:
+No manual edit to `vite.config.ts` is needed. For local builds you can override it explicitly (e.g. if you rename the repo to a project site):
 
 ```bash
-BASE_PATH=/yudanis-portfolio/ npm run build
+BASE_PATH=/my-repo/ npm run build
 ```
 
 > **Private repository note:** GitHub Pages for **private** repositories requires a paid GitHub plan (Pro, Team, or Enterprise). On the Free plan, either make the repository public (as done here) or host the same static build on a free static host (Cloudflare Pages, Netlify, Vercel) with build command `npm run build` and output directory `dist`.
 
 ### 3. Site URL metadata
 
-The site URL is already configured as `https://yudanis.github.io/yudanis-portfolio/` in:
+The site URL is already configured as `https://yudanis.github.io/` in:
 
 - `index.html` — `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, JSON-LD `url`
 - `public/robots.txt` — `Sitemap:` line
@@ -189,20 +189,20 @@ gh auth refresh -h github.com -s workflow
 Useful repo commands:
 
 ```bash
-gh repo view yudanis/yudanis-portfolio --web        # open the repo in your browser
-gh run list -R yudanis/yudanis-portfolio             # check deployment runs
-gh run watch -R yudanis/yudanis-portfolio            # follow the latest run
-gh workflow run deploy.yml -R yudanis/yudanis-portfolio  # manually trigger a deploy
+gh repo view yudanis/yudanis.github.io --web        # open the repo in your browser
+gh run list -R yudanis/yudanis.github.io             # check deployment runs
+gh run watch -R yudanis/yudanis.github.io            # follow the latest run
+gh workflow run deploy.yml -R yudanis/yudanis.github.io  # manually trigger a deploy
 ```
 
 ## Placeholders to Replace
 
-- **Site URL** — already set to `https://yudanis.github.io/yudanis-portfolio/` across `index.html`, `public/robots.txt`, `public/sitemap.xml`, and `src/data/portfolio.ts` (`siteMeta`). Update these only if you rename the repo or add a custom domain.
+- **Site URL** — already set to `https://yudanis.github.io/` across `index.html`, `public/robots.txt`, `public/sitemap.xml`, and `src/data/portfolio.ts` (`siteMeta`). Update these only if you rename the repo or add a custom domain.
 - **Project links** — `githubUrl` and `demoUrl` for each project in `src/data/portfolio.ts` are intentionally empty. Add public URLs only for projects that are actually public. The current labels ("Private project", "Internal product", "Prototype", "Demo on request") avoid implying private work is open source.
 - **Contact details** — taken from the résumé PDF: `yudanis.id@gmail.com`, `https://www.linkedin.com/in/yudanis-rohman`, `https://github.com/yudanis`. Update in `src/data/portfolio.ts` if anything changes.
 - **Résumé file** — `public/Yudanis_Taqwin_Rohman_Resume.pdf` is a copy of the provided PDF. Replace it when the résumé is updated.
 - **Experience dates** — Jitera is listed as "May 2024 – December 2026" per the résumé/prompt; adjust if needed.
-- **Repository visibility** — the repo is currently **public** because GitHub Pages on private repos requires a paid plan. If you later upgrade to GitHub Pro, you can make the repo private again (`gh repo edit yudanis/yudanis-portfolio --visibility private`) and Pages will keep working.
+- **Repository visibility** — the repo is currently **public** because GitHub Pages on private repos requires a paid plan. If you later upgrade to GitHub Pro, you can make the repo private again (`gh repo edit yudanis/yudanis.github.io --visibility private`) and Pages will keep working.
 - **Project descriptions/tags** — project copy was derived from the résumé and the brief. Review it for accuracy before publishing, especially the tech tags on Routineo and Merchant App.
 - **Contact CTA wording** — "My inbox is always open" / "I am also happy to connect on LinkedIn" — edit in `src/data/portfolio.ts` if you prefer different wording.
 

@@ -286,6 +286,6 @@ export const siteMeta = {
   description:
     'Portfolio of Yudanis Taqwin Rohman, a software engineer with 14+ years of experience in backend architecture, system integration, and practical AI solutions including RAG and OCR.',
   /** Update this to your final GitHub Pages URL before publishing. */
-  url: 'https://yudanis.github.io/yudanis-portfolio/',
-  ogImage: 'https://yudanis.github.io/yudanis-portfolio/og-image.png',
+  url: 'https://yudanis.github.io/',
+  ogImage: 'https://yudanis.github.io/og-image.png',
 };
